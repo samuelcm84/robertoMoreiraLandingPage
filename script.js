@@ -63,12 +63,12 @@ function getEmbedUrl(sermon, autoplay = true) {
 
 function renderVideoFacade(sermon, idx) {
   const thumbSrc = sermon.videoId
-    ? `https://i.ytimg.com/vi/${sermon.videoId}/hqdefault.jpg`
+    ? `https://img.youtube.com/vi/${sermon.videoId}/hqdefault.jpg`
     : sermon.thumb;
 
   return `
     <div class="video-facade" role="button" tabindex="0" data-play-index="${idx}" aria-label="Reproduzir ${sermon.title}">
-      <img class="video-facade-bg" src="${thumbSrc}" alt="${sermon.title}" loading="lazy" />
+      <img class="video-facade-bg" src="${thumbSrc}" onerror="this.onerror=null;this.src='${sermon.thumb}'" alt="${sermon.title}" loading="lazy" />
       <div class="video-facade-overlay"></div>
       <span class="play-trigger" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
