@@ -13,12 +13,13 @@ const PLAYLIST_URL = `https://youtube.com/playlist?list=${PLAYLIST_ID}`;
 const SERMONS = [
   {
     index: 0,
-    tag: 'Pregação 01 • Playlist Oficial',
+    tag: 'Pregação 01 • YouTube Oficial',
     title: 'Palavra de Fé e Edificação',
     description:
-      'Assista à abertura da série de mensagens ministradas pelo Pr. Roberto Moreira, fundamentadas nas Escrituras para fortalecer sua caminhada com Deus.',
+      'Assista à ministração do Pr. Roberto Moreira, fundamentada nas Escrituras para fortalecer sua caminhada espiritual.',
     thumb: 'assets/pr-roberto-retrato.jpg',
-    videoId: ''
+    videoId: '6-Sm9h0RCAI',
+    watchUrl: 'https://www.youtube.com/live/6-Sm9h0RCAI?si=uWy5n7baHOEiigPb'
   },
   {
     index: 1,
@@ -27,7 +28,8 @@ const SERMONS = [
     description:
       'Ensino bíblico claro e profundo, livre das amarras da religiosidade, conduzindo o ouvinte a um relacionamento genuíno com Cristo.',
     thumb: 'assets/livro-profanadores-do-altar.jpg',
-    videoId: ''
+    videoId: 'I5agYmTx5pA',
+    watchUrl: 'https://www.youtube.com/watch?v=I5agYmTx5pA&list=PLA1_0F-TmdefqJCmHHhn4fIhEeIfZflqO&index=2'
   },
   {
     index: 2,
@@ -36,25 +38,18 @@ const SERMONS = [
     description:
       'Fruto de mais de 40 anos de ministério da Palavra e dedicação à Escola Bíblica Dominical, trazendo conselhos práticos para o dia a dia.',
     thumb: 'assets/livro-comentarios-vol1.jpg',
-    videoId: ''
+    videoId: 'Ex5hk3vlgts',
+    watchUrl: 'https://www.youtube.com/watch?v=Ex5hk3vlgts&list=PLA1_0F-TmdefqJCmHHhn4fIhEeIfZflqO&index=4'
   },
   {
     index: 3,
     tag: 'Pregação 04 • Playlist Oficial',
-    title: 'Fé em Ação no Cotidiano',
-    description:
-      'Reflexões que unem profundidade teológica e aplicação prática para famílias, líderes e cristãos que buscam maturidade espiritual.',
-    thumb: 'assets/livro-comentarios-vol2.jpg',
-    videoId: ''
-  },
-  {
-    index: 4,
-    tag: 'Pregação 05 • Playlist Oficial',
     title: 'O Tesouro do Evangelho Genuíno',
     description:
       'Uma proclamação firme da Palavra de Deus para despertar a igreja e renovar o compromisso com o altar e com as Escrituras.',
-    thumb: 'assets/ministerio-louvor-cd.jpg',
-    videoId: ''
+    thumb: 'assets/livro-comentarios-vol2.jpg',
+    videoId: 'QVubLnqhtWE',
+    watchUrl: 'https://www.youtube.com/watch?v=QVubLnqhtWE&list=PLA1_0F-TmdefqJCmHHhn4fIhEeIfZflqO&index=6'
   }
 ];
 
@@ -124,7 +119,11 @@ function initSermonsCarousel() {
 
   let currentIndex = 0;
 
-  // Render slides with rich visual facade
+  if (counter) {
+    counter.textContent = `01 / 0${SERMONS.length}`;
+  }
+
+  // Render slides with real YouTube thumbnails
   track.innerHTML = SERMONS.map(
     (sermon, idx) => `
       <article class="sermon-slide" data-slide-index="${idx}">
@@ -135,7 +134,7 @@ function initSermonsCarousel() {
           <span class="sermon-index">${sermon.tag}</span>
           <h3>${sermon.title}</h3>
           <p>${sermon.description}</p>
-          <a href="${PLAYLIST_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          <a href="${sermon.watchUrl || PLAYLIST_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             Assistir no YouTube ↗
           </a>
         </div>
